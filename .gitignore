@@ -1,0 +1,35 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# production
+/build
+
+# database (generated locally via the import script)
+*.db
+*.db-journal
+prisma/dev.db
+prisma/dev.db-journal
+
+# data downloads cache
+/data/*.csv
+/data/*.csv.gz
+
+# misc
+.DS_Store
+*.pem
+.env*.local
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# typescript
+*.tsbuildinfo
