@@ -1,0 +1,39 @@
+// Prisma schema for the brikbak LEGO set catalogue.
+// Data model mirrors the Rebrickable bulk download (themes.csv, sets.csv).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// A LEGO theme (e.g. "Technic", "Star Wars"). Themes form a tree via parentId.
+model Theme {
+  id       Int     @id
+  name     String
+  parentId Int?
+  parent   Theme?  @relation("ThemeChildren", fields: [parentId], references: [id])
+  children Theme[] @relation("ThemeChildren")
+  sets     Set[]
+
+  @@index([parentId])
+  @@index([name])
+}
+
+/// A single LEGO set, keyed by its Rebrickable set number (e.g. "75192-1").
+model Set {
+  setNum   String @id
+  name     String
+  year     Int
+  numParts Int    @default(0)
+  imgUrl   String?
+  themeId  Int
+  theme    Theme  @relation(fields: [themeId], references: [id])
+
+  @@index([year])
+  @@index([themeId])
+  @@index([name])
+}
